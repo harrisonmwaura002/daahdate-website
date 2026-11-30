@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<title>Reset password — Daah Date</title>
+<style>
+  :root{--cream:#FFF3EC;--ink:#2B1B2F;--coral:#FF6F59;--gold:#FFC145;--sage:#7FA88F}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:32px 26px;box-shadow:0 20px 50px rgba(43,27,47,.12);text-align:center}
+  img{width:72px;height:72px;border-radius:18px}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:28px;margin-top:16px;line-height:1.15}
+  p{margin-top:12px;font-size:15px;line-height:1.55;color:rgba(43,27,47,.75)}
+  form{margin-top:22px;text-align:left}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(43,27,47,.15);background:var(--cream);color:var(--ink)}
+  input:focus{outline:none;border-color:var(--coral)}
+  button{width:100%;margin-top:20px;font:inherit;font-weight:800;font-size:16px;padding:15px;border:0;border-radius:40px;background:var(--ink);color:var(--cream);cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  .err{color:#C0392B;font-weight:700;font-size:14px;margin-top:12px;min-height:20px}
+  .ok{width:58px;height:58px;border-radius:50%;background:var(--sage);color:#fff;font-size:30px;line-height:58px;margin:18px auto 0}
+  .small{font-size:13px;margin-top:22px;color:rgba(43,27,47,.55)}
+  .small a{color:var(--coral);font-weight:700;text-decoration:none}
+  [hidden]{display:none!important}
+</style>
+<script src="/supabase.js"></script>
+</head><body>
+<div class="card">
+  <img src="/icon.png" alt="Daah Date">
+  <div id="loading"><h1>One moment…</h1><p>Checking your reset link.</p></div>
+
+  <div id="formBox" hidden>
+    <h1>Choose a new password</h1>
+    <p>Enter a new password for your Daah Date account.</p>
+    <form id="f">
+      <label for="p1">New password</label>
+      <input id="p1" type="password" autocomplete="new-password" minlength="6" required>
+      <label for="p2">Confirm new password</label>
+      <input id="p2" type="password" autocomplete="new-password" minlength="6" required>
+      <div class="err" id="err"></div>
+      <button id="btn" type="submit">Save new password</button>
+    </form>
+  </div>
+
+  <div id="done" hidden>
+    <div class="ok">✓</div>
+    <h1>Password updated</h1>
+    <p>Go back to the Daah Date app and sign in with your new password.</p>
+  </div>
+
+  <div id="bad" hidden>
+    <h1>This link has expired</h1>
+    <p>Reset links only work once and for a limited time. In the Daah Date app, tap <b>Forgot password?</b> again to get a new one.</p>
+  </div>
+  <p class="small">Need help? support@daahdate.com · <a href="/">daahdate.com</a></p>
+</div>
+<script>
+  // The publishable key is meant to be public; what a user can do is limited by
+  // the database's security rules. This page only ever changes the password of
+  // the account whose one-time reset link was opened.
+  var client = supabase.createClient('https://hqnhpxgwkwhavpwtnhyv.supabase.co', 'sb_publishable_CnkZJl_xADi4HuRnlbZeQg_LbV38mUg', {
+    auth: { persistSession: false, detectSessionInUrl: true, flowType: 'implicit' }
+  });
+  var show = function (id) { ['loading','formBox','done','bad'].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); };
+  var h = new URLSearchParams(location.hash.slice(1));
+  var ready = false;
+  if (h.get('error')) { show('bad'); }
+  client.auth.onAuthStateChange(function (event, session) {
+    if (session && !ready) { ready = true; show('formBox'); history.replaceState(null, '', location.pathname); }
+  });
+  setTimeout(function () {
+    client.auth.getSession().then(function (r) {
+      if (r.data.session) { if (!ready) { ready = true; show('formBox'); history.replaceState(null, '', location.pathname); } }
+      else if (!ready) { show('bad'); }
+    });
+  }, 1500);
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value, err = document.getElementById('err'), btn = document.getElementById('btn');
+    err.textContent = '';
+    if (p1.length < 6) { err.textContent = 'Use at least 6 characters.'; return; }
+    if (p1 !== p2) { err.textContent = "The two passwords don't match."; return; }
+    btn.disabled = true; btn.textContent = 'Saving…';
+    client.auth.updateUser({ password: p1 }).then(function (r) {
+      if (r.error) { err.textContent = r.error.message; btn.disabled = false; btn.textContent = 'Save new password'; return; }
+      client.auth.signOut(); show('done');
+    });
+  });
+</script>
+</body></html>
