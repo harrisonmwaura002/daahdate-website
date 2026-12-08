@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<title>Email confirmed — Daah Date</title>
+<style>
+  :root{--cream:#FFF3EC;--ink:#2B1B2F;--coral:#FF6F59;--gold:#FFC145;--sage:#7FA88F}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .card{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:32px 26px;box-shadow:0 20px 50px rgba(43,27,47,.12);text-align:center}
+  img{width:72px;height:72px;border-radius:18px}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:28px;margin-top:16px;line-height:1.15}
+  p{margin-top:12px;font-size:15px;line-height:1.55;color:rgba(43,27,47,.75)}
+  form{margin-top:22px;text-align:left}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(43,27,47,.15);background:var(--cream);color:var(--ink)}
+  input:focus{outline:none;border-color:var(--coral)}
+  button{width:100%;margin-top:20px;font:inherit;font-weight:800;font-size:16px;padding:15px;border:0;border-radius:40px;background:var(--ink);color:var(--cream);cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  .err{color:#C0392B;font-weight:700;font-size:14px;margin-top:12px;min-height:20px}
+  .ok{width:58px;height:58px;border-radius:50%;background:var(--sage);color:#fff;font-size:30px;line-height:58px;margin:18px auto 0}
+  .small{font-size:13px;margin-top:22px;color:rgba(43,27,47,.55)}
+  .small a{color:var(--coral);font-weight:700;text-decoration:none}
+  [hidden]{display:none!important}
+</style>
+</head><body>
+<div class="card">
+  <img src="/icon.png" alt="Daah Date">
+  <div id="good">
+    <div class="ok">✓</div>
+    <h1>Your email is confirmed</h1>
+    <p>Welcome to Daah Date! Go back to the app on your phone and sign in with your email and password.</p>
+  </div>
+  <div id="bad" hidden>
+    <h1>This link has expired</h1>
+    <p>Confirmation links only work once and for a limited time. Open the Daah Date app and sign in — if your email still isn't confirmed, sign up again with the same email to get a fresh link.</p>
+  </div>
+  <p class="small">Need help? support@daahdate.com · <a href="/">daahdate.com</a></p>
+</div>
+<script>
+  var h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  if (h.get('error') || q.get('error')) { document.getElementById('good').hidden = true; document.getElementById('bad').hidden = false; }
+  // remove the one-time tokens from the address bar
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body></html>
