@@ -85,7 +85,7 @@
   .screens{background:var(--ink);color:var(--cream);overflow:hidden}
   .screens .eyebrow{color:var(--gold)}
   .screens .sub{color:rgba(255,243,236,.72)}
-  .shots{display:flex;gap:28px;justify-content:center;margin-top:52px;padding-bottom:8px}
+  .shots{display:flex;flex-wrap:wrap;gap:28px;row-gap:56px;justify-content:center;margin:52px auto 0;padding-bottom:8px;max-width:1100px}
   .shot{flex:0 0 240px;text-align:center}
   .shot .phone{max-width:240px;margin:0 auto;border-color:#0d070f;box-shadow:0 30px 60px rgba(0,0,0,.4)}
   .shot:nth-child(odd) .phone{transform:translateY(24px)}
@@ -146,7 +146,7 @@
     .pass{width:100%;transform:rotate(-2deg)}
     .hero-art{margin-top:20px}
     .features{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .shots{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 20px;margin-left:-20px;margin-right:-20px}
+    .shots{flex-wrap:nowrap;max-width:none;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 20px;margin-left:-20px;margin-right:-20px}
     .shot{scroll-snap-align:center;flex-basis:220px}
     .shot:nth-child(odd) .phone{transform:none}
     .shot p{margin-top:18px}
@@ -197,7 +197,7 @@
       </div>
     </div>
     <div class="hero-art">
-      <div class="phone"><img src="/img/screen-son.jpg" alt="The Daah Date Discover screen showing a nearby profile"></div>
+      <div class="phone"><img src="/img/screen-hero.jpg" alt="The Daah Date Discover screen showing a nearby profile"></div>
       <div class="float-chip" style="left:2%;top:16%"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Verified profiles</div>
       <div class="float-chip" style="right:0;top:46%"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 3.5C19 14.8 12 21 12 21z"/></svg>It's a match!</div>
       <div class="float-chip" style="left:6%;bottom:10%"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>100% ad-free</div>
@@ -237,10 +237,13 @@
   </div>
   <div class="wrap">
     <div class="shots">
-      <div class="shot"><div class="phone"><img src="/img/screen-son.jpg" alt="Discover screen" loading="lazy"></div><p>Discover<span>Real people nearby</span></p></div>
-      <div class="shot"><div class="phone"><img src="/img/screen-detail.jpg" alt="Profile details screen" loading="lazy"></div><p>Profiles<span>Get to know them first</span></p></div>
-      <div class="shot"><div class="phone"><img src="/img/screen-matches.jpg" alt="Matches screen" loading="lazy"></div><p>Matches<span>See who liked you</span></p></div>
-      <div class="shot"><div class="phone"><img src="/img/screen-messages.jpg" alt="Messages screen" loading="lazy"></div><p>Messages<span>Text and voice notes</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-discover.jpg" alt="Discover screen" loading="lazy"></div><p>Discover<span>Real people nearby</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-superlike.jpg" alt="A Super Like on Discover" loading="lazy"></div><p>Super Like<span>Show you're really interested</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-profile.jpg" alt="Profile details screen" loading="lazy"></div><p>Profiles<span>Get to know them first</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-match.jpg" alt="It's a match screen" loading="lazy"></div><p>Matches<span>Chat opens when you both say yes</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-chat.jpg" alt="A chat with replies" loading="lazy"></div><p>Chat<span>Swipe a message to reply</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-react.jpg" alt="Emoji reactions on a message" loading="lazy"></div><p>Reactions<span>Long-press for emojis</span></p></div>
+      <div class="shot"><div class="phone"><img src="/img/screen-map.jpg" alt="Map of people nearby" loading="lazy"></div><p>Map<span>Approximate areas only</span></p></div>
     </div>
   </div>
 </section>
